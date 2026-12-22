@@ -22,3 +22,11 @@ formulaire.addEventListener("submit", function (event) {
   window.open(url, "_blank");
   formulaire.reset();
 });
+// Enregistrement du Service Worker (PWA)
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then(() => console.log('Service Worker Jasminarah Beauty activé !'))
+      .catch(err => console.log('Erreur Service Worker :', err));
+  });
+}
